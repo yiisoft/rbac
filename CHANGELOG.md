@@ -3,6 +3,7 @@
 ## 2.1.3 under development
 
 - Chg #296: Replace Psalm with PHPStan (@dyaskur)
+- Enh #297: Add PHP 8.6 support (@dyaskur)
 - Enh #285: Explicitly import functions in "use" section (@mspirkov)
 
 ## 2.1.2 December 19, 2025
