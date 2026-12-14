@@ -370,8 +370,8 @@ final class Manager implements ManagerInterface
      * @param string|null $userId The user ID. This should be a string representing the unique identifier of a user. For
      * guests the value is `null`.
      * @param Item $item The role or the permission that needs to execute its rule.
-     * @param array $params Parameters passed to {@see AccessCheckerInterface::userHasPermission()} and will be passed
-     * to the rule.
+     * @param array<string, mixed> $params Parameters passed to {@see AccessCheckerInterface::userHasPermission()} and
+     * will be passed to the rule.
      *
      * @throws RuntimeException If the role or the permission has an invalid rule.
      * @return bool The return value of {@see RuleInterface::execute()}. If the role or the permission does not specify
@@ -465,6 +465,8 @@ final class Manager implements ManagerInterface
     }
 
     /**
+     * @param string[]|Closure $roleNames Either array of role names or a closure returning it.
+     *
      * @throws InvalidArgumentException
      * @return string[]
      */
@@ -487,7 +489,9 @@ final class Manager implements ManagerInterface
     }
 
     /**
-     * @psalm-assert string[] $roleNames
+     * @param mixed[] $roleNames
+     *
+     * @phpstan-assert string[] $roleNames
      *
      * @throws InvalidArgumentException
      */

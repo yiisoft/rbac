@@ -7,8 +7,8 @@ namespace Yiisoft\Rbac;
 /**
  * A storage for RBAC roles and permissions used in {@see Manager}.
  *
- * @psalm-type ItemsIndexedByName = array<string, Permission|Role>
- * @psalm-type Hierarchy = array<string, array{
+ * @phpstan-type ItemsIndexedByName = array<string, Permission|Role>
+ * @phpstan-type Hierarchy = array<string, array{
  *     item: Permission|Role,
  *     children: array<string, Permission|Role>
  * }>
@@ -24,7 +24,7 @@ interface ItemsStorageInterface
      * Returns all roles and permissions in the system.
      *
      * @return array All roles and permissions in the system.
-     * @psalm-return ItemsIndexedByName
+     * @return ItemsIndexedByName
      */
     public function getAll(): array;
 
@@ -34,7 +34,7 @@ interface ItemsStorageInterface
      * @param string[] $names List of role and/or permission names.
      *
      * @return array Array of role and permission instances indexed by their corresponding names.
-     * @psalm-return ItemsIndexedByName
+     * @return ItemsIndexedByName
      */
     public function getByNames(array $names): array;
 
@@ -92,7 +92,7 @@ interface ItemsStorageInterface
      * Returns all roles in the system.
      *
      * @return Role[] Array of role instances indexed by role names.
-     * @psalm-return array<string, Role>
+     * @return array<string, Role>
      */
     public function getRoles(): array;
 
@@ -102,7 +102,7 @@ interface ItemsStorageInterface
      * @param string[] $names List of role names.
      *
      * @return Role[] Array of role instances indexed by role names.
-     * @psalm-return array<string, Role>
+     * @return array<string, Role>
      */
     public function getRolesByNames(array $names): array;
 
@@ -125,7 +125,7 @@ interface ItemsStorageInterface
      * Returns all permissions in the system.
      *
      * @return Permission[] Array of permission instances indexed by permission names.
-     * @psalm-return array<string, Permission>
+     * @return array<string, Permission>
      */
     public function getPermissions(): array;
 
@@ -135,7 +135,7 @@ interface ItemsStorageInterface
      * @param string[] $names List of permission names.
      *
      * @return Permission[] Array of permission instances indexed by permission names.
-     * @psalm-return array<string, Permission>
+     * @return array<string, Permission>
      */
     public function getPermissionsByNames(array $names): array;
 
@@ -161,7 +161,7 @@ interface ItemsStorageInterface
      * @param string $name The child name.
      *
      * @return array The parent permissions and/or roles.
-     * @psalm-return ItemsIndexedByName
+     * @return ItemsIndexedByName
      */
     public function getParents(string $name): array;
 
@@ -173,7 +173,7 @@ interface ItemsStorageInterface
      *
      * @return array A mapping between parent names and according items with all their children (references to other
      * parents found).
-     * @psalm-return Hierarchy
+     * @return Hierarchy
      */
     public function getHierarchy(string $name): array;
 
@@ -183,7 +183,7 @@ interface ItemsStorageInterface
      * @param string $name The parent name.
      *
      * @return array The child permissions and/or roles.
-     * @psalm-return ItemsIndexedByName
+     * @return ItemsIndexedByName
      */
     public function getDirectChildren(string $name): array;
 
@@ -193,7 +193,7 @@ interface ItemsStorageInterface
      * @param string|string[] $names The parent name / names.
      *
      * @return array The child permissions and/or roles.
-     * @psalm-return ItemsIndexedByName
+     * @return ItemsIndexedByName
      */
     public function getAllChildren(string|array $names): array;
 
@@ -203,7 +203,7 @@ interface ItemsStorageInterface
      * @param string|string[] $names The parent name / names.
      *
      * @return Role[] The child roles.
-     * @psalm-return array<string, Role>
+     * @return array<string, Role>
      */
     public function getAllChildRoles(string|array $names): array;
 
@@ -213,7 +213,7 @@ interface ItemsStorageInterface
      * @param string|string[] $names The parent name / names.
      *
      * @return Permission[] The child permissions.
-     * @psalm-return array<string, Permission>
+     * @return array<string, Permission>
      */
     public function getAllChildPermissions(string|array $names): array;
 

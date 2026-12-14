@@ -7,7 +7,7 @@ namespace Yiisoft\Rbac;
 /**
  * `Assignment` represents an assignment of a role or a permission to a user.
  *
- * @psalm-import-type RawAssignment from SimpleAssignmentsStorage
+ * @phpstan-import-type RawAssignment from SimpleAssignmentsStorage
  */
 final class Assignment
 {
@@ -46,7 +46,7 @@ final class Assignment
 
     /**
      * @return array Attribute values indexed by corresponding names.
-     * @psalm-return RawAssignment
+     * @return RawAssignment
      */
     public function getAttributes(): array
     {

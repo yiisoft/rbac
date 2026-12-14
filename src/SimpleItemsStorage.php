@@ -8,7 +8,7 @@ use function array_key_exists;
 use function in_array;
 
 /**
- * @psalm-type RawItem = array{
+ * @phpstan-type RawItem = array{
  *      type: Item::TYPE_*,
  *      name: string,
  *      description?: string,
@@ -18,18 +18,18 @@ use function in_array;
  *      children?: string[]
  *  }
  *
- * @psalm-import-type ItemsIndexedByName from ItemsStorageInterface
- * @psalm-import-type Hierarchy from ItemsStorageInterface
+ * @phpstan-import-type ItemsIndexedByName from ItemsStorageInterface
+ * @phpstan-import-type Hierarchy from ItemsStorageInterface
  */
 abstract class SimpleItemsStorage implements ItemsStorageInterface
 {
     /**
-     * @psalm-var ItemsIndexedByName
+     * @var ItemsIndexedByName
      */
     protected array $items = [];
 
     /**
-     * @psalm-var array<string, ItemsIndexedByName>
+     * @var array<string, ItemsIndexedByName>
      */
     protected array $children = [];
 
@@ -238,9 +238,9 @@ abstract class SimpleItemsStorage implements ItemsStorageInterface
     }
 
     /**
-     * @psalm-param Item::TYPE_* $type
+     * @param Item::TYPE_* $type
      *
-     * @psalm-return ($type is Item::TYPE_PERMISSION ? array<string, Permission> : array<string, Role>)
+     * @return ($type is Item::TYPE_PERMISSION ? array<string, Permission> : array<string, Role>)
      */
     private function getItemsByType(string $type): array
     {
@@ -251,7 +251,7 @@ abstract class SimpleItemsStorage implements ItemsStorageInterface
     }
 
     /**
-     * @psalm-param Item::TYPE_* $type
+     * @param Item::TYPE_* $type
      */
     private function removeItemsByType(string $type): void
     {
@@ -290,8 +290,8 @@ abstract class SimpleItemsStorage implements ItemsStorageInterface
     }
 
     /**
-     * @psalm-param ItemsIndexedByName $result
-     * @psalm-param-out ItemsIndexedByName $result
+     * @param ItemsIndexedByName $result
+     * @param-out ItemsIndexedByName $result
      */
     private function fillParentsRecursive(string $name, array &$result): void
     {
@@ -303,7 +303,6 @@ abstract class SimpleItemsStorage implements ItemsStorageInterface
 
                 $parent = $this->get($parentName);
                 if ($parent !== null) {
-                    /** @psalm-var ItemsIndexedByName $result Imported type in `psalm-param-out` is not resolved. */
                     $result[$parentName] = $parent;
                 }
 
@@ -313,10 +312,10 @@ abstract class SimpleItemsStorage implements ItemsStorageInterface
     }
 
     /**
-     * @psalm-param Hierarchy $result
-     * @psalm-param-out Hierarchy $result
+     * @param Hierarchy $result
+     * @param-out Hierarchy $result
      *
-     * @psalm-param ItemsIndexedByName $addedChildItems
+     * @param ItemsIndexedByName $addedChildItems
      */
     private function fillHierarchyRecursive(string $name, array &$result, array $addedChildItems = []): void
     {
@@ -328,11 +327,11 @@ abstract class SimpleItemsStorage implements ItemsStorageInterface
 
                 $parent = $this->get($parentName);
                 if ($parent !== null) {
-                    /** @psalm-var Hierarchy $result Imported type in `psalm-param-out` is not resolved. */
-                    $result[$parentName]['item'] = $this->items[$parentName];
-
                     $addedChildItems[$childItem->getName()] = $childItem;
-                    $result[$parentName]['children'] = $addedChildItems;
+                    $result[$parentName] = [
+                        'item' => $this->items[$parentName],
+                        'children' => $addedChildItems,
+                    ];
                 }
 
                 $this->fillHierarchyRecursive($parentName, $result, $addedChildItems);
@@ -343,8 +342,8 @@ abstract class SimpleItemsStorage implements ItemsStorageInterface
     /**
      * @param string|string[] $names
      *
-     * @psalm-param ItemsIndexedByName $result
-     * @psalm-param-out ItemsIndexedByName $result
+     * @param ItemsIndexedByName $result
+     * @param-out ItemsIndexedByName $result
      */
     private function getAllChildrenInternal(string|array $names, array &$result): void
     {
@@ -355,8 +354,9 @@ abstract class SimpleItemsStorage implements ItemsStorageInterface
     }
 
     /**
-     * @psalm-param ItemsIndexedByName $result
-     * @psalm-param-out ItemsIndexedByName $result
+     * @param ItemsIndexedByName $result
+     * @param-out ItemsIndexedByName $result
+     * @param string[] $baseNames
      */
     private function fillChildrenRecursive(string $name, array &$result, array $baseNames): void
     {
@@ -368,7 +368,6 @@ abstract class SimpleItemsStorage implements ItemsStorageInterface
 
             $child = $this->get($childName);
             if ($child !== null) {
-                /** @psalm-var ItemsIndexedByName $result Imported type in `psalm-param-out` is not resolved. */
                 $result[$childName] = $child;
             }
 
@@ -377,10 +376,10 @@ abstract class SimpleItemsStorage implements ItemsStorageInterface
     }
 
     /**
-     * @psalm-param ItemsIndexedByName $items
+     * @param ItemsIndexedByName $items
      *
      * @return Role[]
-     * @psalm-return array<string, Role>
+     * @return array<string, Role>
      */
     private function filterRoles(array $items): array
     {
@@ -388,10 +387,10 @@ abstract class SimpleItemsStorage implements ItemsStorageInterface
     }
 
     /**
-     * @psalm-param ItemsIndexedByName $items
+     * @param ItemsIndexedByName $items
      *
      * @return Permission[]
-     * @psalm-return array<string, Permission>
+     * @return array<string, Permission>
      */
     private function filterPermissions(array $items): array
     {

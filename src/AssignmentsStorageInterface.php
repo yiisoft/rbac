@@ -14,7 +14,7 @@ interface AssignmentsStorageInterface
      * Returns all role and permission assignment information.
      *
      * @return array
-     * @psalm-return array<string,array<string, Assignment>>
+     * @return array<string,array<string, Assignment>>
      */
     public function getAll(): array;
 
@@ -25,7 +25,7 @@ interface AssignmentsStorageInterface
      *
      * @return Assignment[] The assignments. The array is indexed by the role or the permission names. An empty array
      * will be returned if there is no role or permission assigned to the user.
-     * @psalm-return array<string, Assignment>
+     * @return array<string, Assignment>
      */
     public function getByUserId(string $userId): array;
 
@@ -36,7 +36,7 @@ interface AssignmentsStorageInterface
      *
      * @return Assignment[] The assignments. An empty array will be returned if there are no users assigned to these
      * item names.
-     * @psalm-return list<Assignment>
+     * @return list<Assignment>
      */
     public function getByItemNames(array $itemNames): array;
 

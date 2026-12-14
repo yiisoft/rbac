@@ -8,11 +8,17 @@ use function array_key_exists;
 
 final class RuleContext
 {
+    /**
+     * @param array<string, mixed> $parameters Name-value pairs that will be used to determine if access is granted.
+     */
     public function __construct(
         private readonly RuleFactoryInterface $ruleFactory,
         private readonly array $parameters,
     ) {}
 
+    /**
+     * @return array<string, mixed> Name-value pairs that will be used to determine if access is granted.
+     */
     public function getParameters(): array
     {
         return $this->parameters;
