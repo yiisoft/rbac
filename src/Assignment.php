@@ -45,8 +45,7 @@ final class Assignment
     }
 
     /**
-     * @return array Attribute values indexed by corresponding names.
-     * @return RawAssignment
+     * @return RawAssignment Attribute values indexed by corresponding names.
      */
     public function getAttributes(): array
     {

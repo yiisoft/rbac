@@ -465,7 +465,7 @@ final class Manager implements ManagerInterface
     }
 
     /**
-     * @param string[]|Closure $roleNames Either array of role names or a closure returning it.
+     * @param mixed[]|Closure $roleNames Either array of role names or a closure returning it.
      *
      * @throws InvalidArgumentException
      * @return string[]

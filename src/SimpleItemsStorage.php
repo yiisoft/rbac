@@ -327,11 +327,11 @@ abstract class SimpleItemsStorage implements ItemsStorageInterface
 
                 $parent = $this->get($parentName);
                 if ($parent !== null) {
+                    // @phpstan-ignore paramOut.type (The element shape is completed by the `children` assignment below.)
+                    $result[$parentName]['item'] = $this->items[$parentName];
+
                     $addedChildItems[$childItem->getName()] = $childItem;
-                    $result[$parentName] = [
-                        'item' => $this->items[$parentName],
-                        'children' => $addedChildItems,
-                    ];
+                    $result[$parentName]['children'] = $addedChildItems;
                 }
 
                 $this->fillHierarchyRecursive($parentName, $result, $addedChildItems);
@@ -378,7 +378,6 @@ abstract class SimpleItemsStorage implements ItemsStorageInterface
     /**
      * @param ItemsIndexedByName $items
      *
-     * @return Role[]
      * @return array<string, Role>
      */
     private function filterRoles(array $items): array
@@ -389,7 +388,6 @@ abstract class SimpleItemsStorage implements ItemsStorageInterface
     /**
      * @param ItemsIndexedByName $items
      *
-     * @return Permission[]
      * @return array<string, Permission>
      */
     private function filterPermissions(array $items): array
