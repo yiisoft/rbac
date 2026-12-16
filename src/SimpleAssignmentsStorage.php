@@ -8,7 +8,7 @@ use function array_key_exists;
 use function in_array;
 
 /**
- * @psalm-type RawAssignment = array{
+ * @phpstan-type RawAssignment = array{
  *     item_name: string,
  *     user_id: string,
  *     created_at: int
@@ -17,7 +17,7 @@ use function in_array;
 abstract class SimpleAssignmentsStorage implements AssignmentsStorageInterface
 {
     /**
-     * @psalm-var array<string, array<string, Assignment>>
+     * @var array<string, array<string, Assignment>>
      */
     protected array $assignments = [];
 

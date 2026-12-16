@@ -15,7 +15,7 @@ use Yiisoft\Rbac\Exception\ItemAlreadyExistsException;
 /**
  * An interface for managing RBAC entities (items, assignments, rules) with possibility to check user permissions.
  *
- * @psalm-import-type ItemsIndexedByName from ItemsStorageInterface
+ * @phpstan-import-type ItemsIndexedByName from ItemsStorageInterface
  */
 interface ManagerInterface extends AccessCheckerInterface
 {
@@ -122,8 +122,7 @@ interface ManagerInterface extends AccessCheckerInterface
      *
      * @param int|string|Stringable $userId The user ID.
      *
-     * @return array All items directly assigned to the user. The array is indexed by the item names.
-     * @psalm-return ItemsIndexedByName
+     * @return ItemsIndexedByName All items directly assigned to the user. The array is indexed by the item names.
      */
     public function getItemsByUserId(int|Stringable|string $userId): array;
 
@@ -132,8 +131,7 @@ interface ManagerInterface extends AccessCheckerInterface
      *
      * @param int|string|Stringable $userId The user ID.
      *
-     * @return Role[] All roles directly assigned to the user. The array is indexed by the role names.
-     * @psalm-return array<string, Role>
+     * @return array<string, Role> All roles directly assigned to the user. The array is indexed by the role names.
      */
     public function getRolesByUserId(int|Stringable|string $userId): array;
 
@@ -144,8 +142,7 @@ interface ManagerInterface extends AccessCheckerInterface
      *
      * @throws InvalidArgumentException If the role was not found by `$roleName`.
      *
-     * @return Role[] Child roles. The array is indexed by the role names.
-     * @psalm-return array<string, Role>
+     * @return array<string, Role> Child roles. The array is indexed by the role names.
      */
     public function getChildRoles(string $roleName): array;
 
@@ -154,8 +151,8 @@ interface ManagerInterface extends AccessCheckerInterface
      *
      * @param string $roleName The role name.
      *
-     * @return Permission[] All permissions that the role represents. The array is indexed by the permission names.
-     * @psalm-return array<string, Permission>
+     * @return array<string, Permission> All permissions that the role represents. The array is indexed by the
+     * permission names.
      */
     public function getPermissionsByRoleName(string $roleName): array;
 
@@ -164,8 +161,8 @@ interface ManagerInterface extends AccessCheckerInterface
      *
      * @param int|string|Stringable $userId The user ID.
      *
-     * @return Permission[] All permissions that the user has. The array is indexed by the permission names.
-     * @psalm-return array<string, Permission>
+     * @return array<string, Permission> All permissions that the user has. The array is indexed by the
+     * permission names.
      */
     public function getPermissionsByUserId(int|Stringable|string $userId): array;
 
@@ -174,7 +171,7 @@ interface ManagerInterface extends AccessCheckerInterface
      *
      * @param string $roleName The role name.
      *
-     * @return array Array of user ID strings.
+     * @return string[] Array of user ID strings.
      */
     public function getUserIdsByRoleName(string $roleName): array;
 
@@ -223,7 +220,7 @@ interface ManagerInterface extends AccessCheckerInterface
     /**
      * Set default role names.
      *
-     * @param array|Closure $roleNames Either array of role names or a closure returning it.
+     * @param string[]|Closure $roleNames Either array of role names or a closure returning it.
      *
      * @throws InvalidArgumentException When role names is not a list of strings passed directly or resolved from a
      * closure.
@@ -241,8 +238,7 @@ interface ManagerInterface extends AccessCheckerInterface
      * Returns default roles.
      *
      * @throws DefaultRolesNotFoundException When at least 1 of the default roles was not found.
-     * @return Role[] Default roles. The array is indexed by the role names.
-     * @psalm-return array<string, Role>
+     * @return array<string, Role> Default roles. The array is indexed by the role names.
      */
     public function getDefaultRoles(): array;
 

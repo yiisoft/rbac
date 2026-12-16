@@ -14,7 +14,7 @@ final class DefaultRolesNotFoundException extends RuntimeException implements Fr
         return 'Default roles not found.';
     }
 
-    public function getSolution(): ?string
+    public function getSolution(): string
     {
         return <<<SOLUTION
 You have to add roles with Manager::addRole() before using them as default.

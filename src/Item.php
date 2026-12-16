@@ -10,14 +10,7 @@ namespace Yiisoft\Rbac;
  */
 abstract class Item
 {
-    /**
-     * @psalm-suppress MissingClassConstType It needs for PHP <= 8.2
-     */
     public const TYPE_ROLE = 'role';
-
-    /**
-     * @psalm-suppress MissingClassConstType It needs for PHP <= 8.2
-     */
     public const TYPE_PERMISSION = 'permission';
 
     /**
@@ -139,8 +132,9 @@ abstract class Item
     }
 
     /**
-     * @return array Attribute values indexed by corresponding names.
-     * @psalm-return array{
+     * Attribute values indexed by corresponding names.
+     *
+     * @return array{
      *     name: string,
      *     description: string,
      *     rule_name: string|null,
