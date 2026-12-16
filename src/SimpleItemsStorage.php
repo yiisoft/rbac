@@ -378,7 +378,6 @@ abstract class SimpleItemsStorage implements ItemsStorageInterface
     /**
      * @param ItemsIndexedByName $items
      *
-     * @return Role[]
      * @return array<string, Role>
      */
     private function filterRoles(array $items): array
@@ -389,7 +388,6 @@ abstract class SimpleItemsStorage implements ItemsStorageInterface
     /**
      * @param ItemsIndexedByName $items
      *
-     * @return Permission[]
      * @return array<string, Permission>
      */
     private function filterPermissions(array $items): array

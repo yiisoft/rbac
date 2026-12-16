@@ -10,12 +10,7 @@ namespace Yiisoft\Rbac;
  */
 abstract class Item
 {
-    /**
-     */
     public const TYPE_ROLE = 'role';
-
-    /**
-     */
     public const TYPE_PERMISSION = 'permission';
 
     /**
@@ -137,7 +132,8 @@ abstract class Item
     }
 
     /**
-     * @return array Attribute values indexed by corresponding names.
+     * Attribute values indexed by corresponding names.
+     *
      * @return array{
      *     name: string,
      *     description: string,

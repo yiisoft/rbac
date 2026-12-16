@@ -30,7 +30,7 @@
 /.styleci.yml           export-ignore
 /infection.json.dist    export-ignore
 /phpunit.xml.dist       export-ignore
-/psalm.xml              export-ignore
+/phpstan.neon           export-ignore
 /docs                   export-ignore
 
 # Avoid merge conflicts in CHANGELOG
