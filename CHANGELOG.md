@@ -1,12 +1,12 @@
 # Yii Role-Based Access Control Change Log
 
-## 2.1.3 under development
+## 2.1.3 December 16, 2026
 
-- Enh #297: Add PHP 8.6 support (@dyaskur)
 - Chg #296: Replace Psalm with PHPStan (@dyaskur, @vjik)
+- Enh #285: Explicitly import functions in "use" section (@mspirkov)
 - Enh #296: Narrow return type of `DefaultRolesNotFoundException::getSolution()` from `string|null` to `string`
   (@dyaskur)
-- Enh #285: Explicitly import functions in "use" section (@mspirkov)
+- Enh #297: Add PHP 8.6 support (@dyaskur)
 
 ## 2.1.2 December 19, 2025
 
